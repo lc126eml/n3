@@ -1,43 +1,36 @@
 available_ids:
+- xulijuan
+- liucong126
+- liucong12601
+- sinayliu
+- cfy002
+- cheaterchow
 - chencaihonga
-- chengchi1007
-- chenhao1213
 - chenrunze11
 - chuasiliu
 - cq1234
 - cshlhs
-- cycyxcy
-- dddd110
 - denghaimeng
 - djiangjiang
+- du55148
+- eastwangwei
 - elong1202
 - fanhuayang
 - fzzy123
 - geminiyy
 - gorgeous0912
 - houwen
-- huoqiuxia
-- jacksisi
+- hsdfuieqg
 - jcy666
 - jiangshuai0210
 - jinzhanbo
-- jiwei313
 - jjjerry12138
 - jokerking1
 - jufuchao
-- kanwenbin
 - keyongkk
 - kezzymik
-- lemonlaila
 - linyunlk243
-- liucong126
-- liucong12601
-- luanjing
-- ly1122
 - maoshuwen0415
-- miratowa1
-- ohyeah00
-- permanentlove
 - phoenixcsw01
 - pycjn666
 - qcx2333
@@ -45,93 +38,71 @@ available_ids:
 - qqmail4092
 - quepimao
 - rmoope
-- robinrainy
 - roseqw
 - rqmiraitowa
-- rrrrmm
 - rushly
 - smartchaochao
-- srmmmm
+- sollasi
 - sss45633
 - ssss7777
-- starysinger
 - tangjiayuan1004
-- tangjudge
-- tangyujie123
-- tianxianglii
 - top1pcl
 - ttzyty
 - uamadeus
 - wenyangtang
 - wzywzy1227
 - xiaoluoalice
-- xpeng01
-- xulijuan
 - xulin5522
 - xwj66666
 - xx03071425
-- yangjiamin
 - yangyangchengcheng
 - yccwff
-- ycy1n66
-- yuanhahah
-- ywhicher
-- yyyyjay
+- yinmengmeng
 - zhangtingfengztf
+- zhaotianchi
 - zhikaiwang
 - zhoujiahui0199
 - zhuangminghui
-- zhuxinchen07
 - zhuzichen123
-- zjl001
 - zongjiaxin
 - zzr123123
 exhausted_ids:
-- du55148
-- dusi605
-- zhaotianchi
+- zhuxinchen07
+- starysinger
+- tianxianglii
+- jiwei313
+- kanwenbin
+- jacksisi
+- ohyeah00
+- tangjudge
 - straghtwizard
-- eastwangwei
-- hsdfuieqg
-- xuwenhui123
-- hysz0821
-- yinmengmeng
-- sollasi
-- sinayliu
-- gloden613
-- cheaterchow
+- ycy1n66
+- dddd110
+- permanentlove
+- luanjing
+- yyyyjay
+- autune
 - asdsad0000
 - asssmer
-- autune
+- b201xiaoli
+- cdong121
+- zjl001
+- srmmmm
+- chengchi1007
+- yuanhahah
+- robinrainy
+- gloden613
+- xuwenhui123
+- yangjiamin
+- huoqiuxia
+- miratowa1
+- rrrrmm
+- ywhicher
+- ly1122
+- dusi605
+- cycyxcy
 sleep_time_hr: 0.0
 last_supabase_id: 497
 poll_interval_minutes: 10
 running_nodes:
-- id: b201xiaoli
-  left_time: 30.0
-  notebooks:
-  - kernel_id: b201xiaoli/first-cam-omega809-s42-dcc2w-mf100-r0
-    memo: point_proj,ddp, reproduce,epoch7[0, 24]; seed:42; data.pose_convention:c2w;
-      model.rope_freq:100; postprocess.val.metrics.recon.from_cam_err:False; data.data_module.train_config.batch_size:80
-    run_id: 0
-    total_runs: 10
-    start_time: '2026-10-08 15:27:15'
-    resumed_from: null
-    history_ids: []
-    git_branch: ddp
-  - kernel_id: b201xiaoli/first-cam-omega689-s42-dcc2w-mf100-r0
-    memo: point_proj,ddp, reproduce,epoch7[0, 24]; seed:42; data.pose_convention:c2w;
-      model.rope_freq:100; postprocess.val.metrics.recon.from_cam_err:False; data.data_module.train_config.batch_size:80
-    run_id: 0
-    total_runs: 10
-    start_time: '2026-10-08 15:48:10'
-    resumed_from: null
-    history_ids: []
-    git_branch: ddp
-- id: cdong121
-  left_time: 30.0
-  notebooks: []
-- id: cfy002
-  left_time: 30.0
-  notebooks: []
-finished_notebooks: []
+finished_notebooks:

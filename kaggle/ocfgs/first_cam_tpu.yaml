@@ -27,7 +27,7 @@ simple:
   # - model.depth: 12
   # - model.grad_start_layer: 0
   - data.pose_convention: w2c
-  - data.data_module.train_config.batch_size: 70
+  - data.data_module.train_config.batch_size: 200
   - data.data_module.train_config.augs.max_scale: 1.2
   - data.data_module.train_config.augs.random_crop_prob: 0.0
   - data.data_module.train_config.augs.pcrop: 0.0

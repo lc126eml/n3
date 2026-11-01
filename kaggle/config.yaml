@@ -8,13 +8,60 @@ simple:
   - max_epochs: 130
   - break_at: 30
   - accum_steps: 4
+  - checkpoint.resume_optimizer: false
   - checkpoint.resume_config_skip_keys: [total_run_time_hr]
-  # - checkpoint.resume_config_skip_keys: [total_run_time_hr, optim.val_freq, optim.warmup_epochs, break_at, data.data_module.train_config.resolution]
-  - data.data_module.train_config.batch_size: 60
+  # - checkpoint.resume_config_skip_keys: [total_run_time_hr, optim.unfreeze_configs,data.data_module.train_config.resolution_cost_power]
+  # - checkpoint.resume_config_skip_keys: [total_run_time_hr, data.data_module.prefetch_factor, data.data_module.train_config.num_workers, accum_steps, optim.accumulation_mode, data.data_module.train_config.batch_size, logging.all_ranks,optim.lr_multipliers, distributed.timeout_mins, optim.unfreeze_configs]
+  # - checkpoint.resume_config_skip_keys: [total_run_time_hr, optim.val_freq, optim.warmup_epochs, break_at, data.data_module.train_config.resolution,data.data_module.train_config.batch_size, data.data_module.train_config.num_workers, data.data_module.prefetch_factor, optim.unfreeze_configs]
+  - data.data_module.train_config.batch_size: 16
+  - data.data_module.train_config.resolution_cost_power: 1.14
+  - distributed.timeout_mins: 10
+  - data.data_module.train_config.num_workers: 2
+  - data.data_module.prefetch_factor: 1
   - data.data_module.train_config.debug_enumerate_batches: false
   - optim.warmup_epochs: 20
+  - logging.all_ranks: true
   - optim.warmup_batch_cost_discount: 0.55
   - optim.exclude_param_names: ["aggregator.patch_embed"]
+  - optim.accumulation_mode: across_batches
+  - optim.lr_multipliers:
+    - name: frame_blocks
+      ratio: 0.1
+      param_names:
+        - "aggregator.frame_blocks.*"
+        - "aggregator.inter_frame_blocks.*"
+        - "aggregator.camera_token.*"
+        - "aggregator.register_token.*"
+    - name: camera_head
+      ratio: 0.1
+      param_names:
+        - "camera_head.*"
+    - name: dense_head
+      ratio: 0.1
+      param_names:
+        - "dense_head.*"
+  - optim.unfreeze_configs:
+      # unfreeze_configs:
+      - epoch: 0
+        modules:
+          patterns: ["dense_head.point_proj*"]
+        batch_cost_discount: 1.0
+      - epoch: 15
+        modules:
+          frame_block_ranges: [[0, 12]]
+        batch_cost_discount: 0.14
+    # - epoch: 0
+    #   modules:
+    #     patterns: ["dense_head.point_proj*"]
+    #   batch_cost_discount: 1.0
+    # - epoch: 3
+    #   modules:
+    #     frame_block_ranges: [[0, 24]]
+    #   batch_cost_discount: 0.11
+    # - epoch: 5
+    #   modules:
+    #     patterns: ["aggregator.camera_token*", "aggregator.register_token*"]
+    #   batch_cost_discount: 0.10
   # - optim.gradient_clip.configs.1.max_norm: 1.0
   # - optim.gradient_clip.configs.2.max_norm: 1.0
   # - optim.gradient_clip.configs.3.max_norm: 1.0

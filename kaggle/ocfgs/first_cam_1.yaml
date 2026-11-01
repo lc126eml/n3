@@ -2,16 +2,16 @@ id:
 config_name: default_kaggle_vggt_pretrained_24
 n3_github_zip_url: https://github.com/lc126eml/n3/archive/refs/heads/ddp.zip
 desc: first_cam_omega
-desc_keys: ["seed","model.loop", "data.pose_convention", "model.rope_freq", "model.grad_start_layer"]
+desc_keys: ["seed", "data.pose_convention", "model.rope_freq"]
 # memo: point_proj,ddp, reproduce,epoch7[22, 24][20, 22][0, 20]
-memo: point_proj,ddp, reproduce,epoch7[0, 24]
-memo_keys: ["seed","model.loop", "model.simple_camera", "data.pose_convention", "model.rope_freq", "model.grad_start_layer", "postprocess.val.metrics.recon.from_cam_err", "data.data_module.train_config.batch_size"]
+memo: point_proj,ddp,val
+memo_keys: ["seed", "model.simple_camera", "data.pose_convention", "model.rope_freq", "postprocess.val.metrics.recon.from_cam_err", "data.data_module.train_config.batch_size", "model.enable_point"]
 run_id: 0
 total_runs: 10
 seed: 42
-# end_time: 22.0
+end_time: 22.0
 simple:
-  - total_run_time_hr: 11.3
+  - total_run_time_hr: 11.5
   - max_epochs: 130
   - break_at: 130
   - accum_steps: 4
@@ -24,17 +24,32 @@ simple:
   # - model.loop: false
   # - model.simple_camera: false
   - model.rope_freq: 100
+  - model.enable_point: true
   # - model.depth: 12
   # - model.grad_start_layer: 0
   - data.pose_convention: w2c
-  - data.data_module.train_config.batch_size: 70
+  - data.data_module.train_config.batch_size: 22
   - data.data_module.train_config.augs.max_scale: 1.2
   - data.data_module.train_config.augs.random_crop_prob: 0.0
   - data.data_module.train_config.augs.pcrop: 0.0
   - data.data_module.train_config.resolution_cost_power: 1.13
   - data.data_module.train_config.debug_enumerate_batches: false
+  - data.data_module.validation_config.datasets:
+      - "HyperSim_Multi(allow_repeat=False, split='val', ROOT=['/kaggle/input/datasets/liucong12601/hsm-test-val/val'], image_list_path='/kaggle/input/datasets/liucong12601/depth-file-list2', exclude_list_path='/kaggle/input/datasets/liucong12601/depth-file-list2/hypersim_exclude.txt', resolution=224, max_interval=15, min_interval=1, num_views=${..num_views}, seed=777, samples_per_scene=1, pose_convention='${data.pose_convention}')"
+      # - "HyperSim_Multi(allow_repeat=False, split='test', ROOT=['/kaggle/input/datasets/liucong12601/hsm-test-val/test'], image_list_path='/kaggle/input/datasets/liucong12601/depth-file-list2', exclude_list_path='/kaggle/input/datasets/liucong12601/depth-file-list2/hypersim_exclude.txt', resolution=224, max_interval=15, min_interval=1, num_views=${..num_views}, seed=777, samples_per_scene=1, pose_convention='${data.pose_convention}')"
   - optim:
-      lr_multipliers: []
+      lr_multipliers: 
+        - name: frame_blocks
+          ratio: 0.1
+          param_names:
+            - "aggregator.frame_blocks.*"
+            - "aggregator.inter_frame_blocks.*"
+            # - "aggregator.camera_token.*"
+            # - "aggregator.register_token.*"
+        - name: dense_head
+          ratio: 0.5
+          param_names:
+              - "dense_head.*"
       val_freq: 1
       warmup_epochs: -1
       warmup_batch_cost_discount: 0.55
@@ -44,17 +59,13 @@ simple:
           modules:
             patterns: ["dense_head.point_proj*"]
           batch_cost_discount: 1.0
-        # - epoch: 1
-        #   modules:
-        #     frame_block_ranges: [[22, 24]]
-        #   batch_cost_discount: 0.85
-        # - epoch: 2
-        #   modules:
-        #     frame_block_ranges: [[20, 22]]
-        #   batch_cost_discount: 0.75
         - epoch: 5
           modules:
             frame_block_ranges: [[0, 24]]
+          batch_cost_discount: 0.11
+        - epoch: 5
+          modules:
+            patterns: ["aggregator.camera_token*", "aggregator.register_token*"]
           batch_cost_discount: 0.11
         # [0, 24] 0.16; [20, 22] 0.75; [22, 24] 0.85
   - logging.scalar_keys_to_log:
@@ -170,7 +181,8 @@ enable_internet: true
 resume_full_ckpt: false
 resume_source: null #dataset/kernel
 resume_infer: false
-resume_checkpoint_path: /kaggle/input/datasets/sinayliu/vomega-ds/vggt_omega_1b_416_reproduce.pt
+# resume_checkpoint_path: /kaggle/input/datasets/sinayliu/vomega-ds/vggt_omega_1b_416_reproduce.pt
+resume_checkpoint_path: /kaggle/input/datasets/sinayliu/vomega-ds/vggt_omega_1b_512.pt
 
 # Optional: exact dataset/kernel dependencies for Kaggle metadata
 dataset_sources: 

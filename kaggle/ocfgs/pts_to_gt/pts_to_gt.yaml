@@ -43,6 +43,10 @@ simple:
           modules:
             patterns: ["dense_head.point_proj*"]
           batch_cost_discount: 1.0
+        - epoch: 1
+          modules:
+            patterns: ["aggregator.camera_token*", "aggregator.register_token*"]
+          batch_cost_discount: 1.0
         - epoch: 7
           modules:
             frame_block_ranges: [[22, 24]]

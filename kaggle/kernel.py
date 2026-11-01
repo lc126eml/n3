@@ -63,7 +63,7 @@ def _iter_kernel_ids_from_md(lines, args):
         if "/" not in line:
             continue
         line = line.strip(" ")
-        if args.delete:
+        if args.d:
             if not (line.startswith("-") or line.endswith("-")):
                 continue
             if ":" in line:
@@ -82,7 +82,7 @@ def _resolve_owner_id(kernel_id, args, cfg):
 
 
 def _build_command(kernel_id, args):
-    if args.delete:
+    if args.d:
         return "delete", ["kaggle", "kernels", "delete", "-y", kernel_id]
     if args.output:
         return "output", ["kaggle", "kernels", "output", kernel_id]
@@ -98,7 +98,7 @@ def main():
     )
     parser.add_argument("--id", dest="owner_id", help="Owner id for token lookup and kernel prefix.")
     parser.add_argument("--output", action="store_true", help="Download kernel output.")
-    parser.add_argument("--delete", action="store_true", help="Delete kernel.")
+    parser.add_argument("--d", action="store_true", help="Delete kernel.")
     parser.add_argument("--dry", action="store_true", help="Print commands without running them.")
     parser.add_argument("--v", action="store_true", help="Verbose output.")
     parser.add_argument(
@@ -127,7 +127,7 @@ def main():
         ycfg = _load_yaml(yaml_path)
         running_nodes = ycfg.get("running_nodes") or []
         finished_notebooks = ycfg.get("finished_notebooks") or []
-        if args.delete:
+        if args.d:
             for node_idx, node in enumerate(running_nodes):
                 for nb_idx, notebook in enumerate(node.get("notebooks") or []):
                     for hist_idx, hist_id in enumerate(notebook.get("history_ids") or []):
@@ -194,12 +194,12 @@ def main():
         result = subprocess.run(cmd, cwd=BASE_DIR, env=env, check=False)
         if result.returncode != 0:
             continue
-        if args.delete and args.prune and md_path and index is not None:
+        if args.d and args.prune and md_path and index is not None:
             to_remove.add(index)
-        if args.delete and yaml_path and index is not None:
+        if args.d and yaml_path and index is not None:
             to_remove_yaml.append(index)
 
-    if args.delete and args.prune and md_path and to_remove:
+    if args.d and args.prune and md_path and to_remove:
         new_lines = [
             line for idx, line in enumerate(md_lines or []) if idx not in to_remove
         ]
@@ -209,7 +209,7 @@ def main():
         md_path.write_text(new_text, encoding="utf-8")
         vprint(f"Updated {md_path}, removed {len(to_remove)} line(s).")
 
-    if args.delete and yaml_path and to_remove_yaml:
+    if args.d and yaml_path and to_remove_yaml:
         def _yaml_sort_key(item):
             section = item[0]
             if section == "running":

@@ -70,6 +70,8 @@ def _apply_end_time_runtime_override(cfg: dict, *, now=None, max_hours: float = 
 
     now_hr = now.hour + now.minute / 60.0
     total_run_time_hr = min(max_hours, end_time_hr - now_hr)
+    if total_run_time_hr < 3:
+        return None
     simple = cfg.setdefault("simple", [])
     if not isinstance(simple, list):
         return None
